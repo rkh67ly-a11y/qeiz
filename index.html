@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمون آنلاین حقوق و دستمزد - پیشرفته</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .timer-box {
+            background: linear-gradient(135deg, #f56565, #ed8936);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .timer-box h2 {
+            font-size: 2.5rem;
+            font-family: monospace;
+            letter-spacing: 5px;
+        }
+
+        .warning {
+            background: #fef5e7;
+            border-right: 4px solid #f39c12;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-info {
+            background: #4299e1;
+            color: white;
+        }
+
+        .question-card {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 15px;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #edf2f7;
+        }
+
+        .option.selected {
+            background: #c6f6d5;
+            border-color: #48bb78;
+        }
+
+        .option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option label {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .results-table th, .results-table td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .results-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .results-table tr:nth-child(even) {
+            background: #f7fafc;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #48bb78;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-active {
+            background: #48bb78;
+            color: white;
+        }
+
+        .status-inactive {
+            background: #f56565;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+            .timer-box h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app"></div>
+
+    <script>
+        // ==================== تنظیمات آزمون ====================
+        const QUIZ_CONFIG = {
+            timeLimitMinutes: 30,     // زمان آزمون به دقیقه
+            warningTimeMinutes: 1,     // هشدار یک دقیقه قبل
+            passingScore: 12,          // نمره قبولی از 20
+            questionsCount: 20         // تعداد سوالات
+        };
+
+        // ==================== بانک سوالات (۵۰ سوال) ====================
+        const QUESTION_BANK = [
+            { text: "طبق ماده ۵۱ قانون کار، حداکثر ساعات کار کارگران در شبانه‌روز چند ساعت است؟", options: ["۶ ساعت", "۷ ساعت", "۸ ساعت", "۹ ساعت"], correct: 2 },
+            { text: "حداکثر ساعات کار عادی در هفته بر اساس قانون کار چند ساعت است؟", options: ["۴۰ ساعت", "۴۴ ساعت", "۴۸ ساعت", "۵۲ ساعت"], correct: 1 },
+            { text: "اضافه‌کاری به چه کاری گفته می‌شود؟", options: ["کار در روز جمعه", "کار بیش از ساعات تعیین شده در قانون", "کار در شب", "کار در مأموریت"], correct: 1 },
+            { text: "در قانون کار، به ازای هر ساعت اضافه‌کاری چند درصد اضافه بر مزد عادی پرداخت می‌شود؟", options: ["۳۰٪", "۳۵٪", "۴۰٪", "۴۵٪"], correct: 2 },
+            { text: "نوبت کاری صبح و عصر چند درصد فوق‌العاده دارد؟", options: ["۱۰٪", "۱۵٪", "۲۲/۵٪", "۳۰٪"], correct: 0 },
+            { text: "نوبت کاری صبح و عصر و شب چند درصد فوق‌العاده دارد؟", options: ["۱۰٪", "۱۵٪", "۲۲/۵٪", "۳۵٪"], correct: 1 },
+            { text: "کار شب در قانون کار به چه ساعاتی گفته می‌شود؟", options: ["۲۰ تا ۴ بامداد", "۲۲ تا ۶ بامداد", "۲۱ تا ۵ بامداد", "۲۴ تا ۸ بامداد"], correct: 1 },
+            { text: "فوق‌العاده شب کاری برای کارگران غیر نوبت کار چند درصد است؟", options: ["۲۵٪", "۳۰٪", "۳۵٪", "۴۰٪"], correct: 2 },
+            { text: "در کار نوبتی، جمع ساعات کار در چهار هفته متوالی نباید از چند ساعت تجاوز کند؟", options: ["۱۷۶ ساعت", "۱۹۲ ساعت", "۲۲۰ ساعت", "۲۴۰ ساعت"], correct: 0 },
+            { text: "تعطیل کاری به چه کاری گفته می‌شود؟", options: ["کار در روز شنبه", "کار در روز جمعه", "کار در تعطیلات رسمی", "کار در شب"], correct: 1 },
+            { text: "فوق‌العاده تعطیل کاری (کار در روز جمعه) چند درصد است؟", options: ["۳۰٪", "۳۵٪", "۴۰٪", "۴۵٪"], correct: 2 },
+            { text: "مدت مرخصی استحقاقی سالانه با احتساب ۴ روز جمعه چند روز کاری است؟", options: ["۲۲ روز", "۲۴ روز", "۲۶ روز", "۳۰ روز"], correct: 2 },
+            { text: "یک روز کاری در قانون کار معادل چند ساعت است؟", options: ["۷ ساعت", "۷/۳۳ ساعت", "۸ ساعت", "۶/۶۶ ساعت"], correct: 1 },
+            { text: "کارگر حداکثر چند روز از مرخصی استحقاقی سالانه خود را می‌تواند ذخیره کند؟", options: ["۶ روز", "۹ روز", "۱۲ روز", "۱۵ روز"], correct: 1 },
+            { text: "مدت مرخصی زایمان زنان شاغل طبق قانون چند ماه است؟", options: ["۲ ماه", "۳ ماه", "۶ ماه", "۹ ماه"], correct: 3 },
+            { text: "کمک بارداری (۸۴ روز) طبق کدام قانون به مادران پرداخت می‌شود؟", options: ["قانون کار", "قانون تأمین اجتماعی", "قانون مدیریت خدمات کشوری", "قانون مالیات"], correct: 1 },
+            { text: "مرخصی استعلاجی بیش از ۳ روز با تأیید چه مرجعی قابل قبول است؟", options: ["کارفرما", "وزارت بهداشت", "پزشک معتمد تأمین اجتماعی", "نیروی انتظامی"], correct: 2 },
+            { text: "کسری کار به چه مواردی گفته می‌شود؟", options: ["حضور بیش از ساعت موظف", "تأخیر در ورود و تعجیل در خروج بدون مجوز", "مرخصی استحقاقی", "مأموریت"], correct: 1 },
+            { text: "غیبت به چه وضعیتی گفته می‌شود؟", options: ["تأخیر ۵ دقیقه‌ای", "تعجیل ۱۰ دقیقه‌ای", "عدم حضور در طول ساعات کاری بدون مجوز", "مرخصی استعلاجی"], correct: 2 },
+            { text: "ساعات کار در کارهای سخت و زیان‌آور روزانه چند ساعت است؟", options: ["۸ ساعت", "۷ ساعت", "۶ ساعت", "۵ ساعت"], correct: 2 },
+            { text: "کارگر برای ادای فریضه حج واجب چند روز مرخصی می‌تواند بگیرد؟", options: ["۱۵ روز", "۲۰ روز", "یک ماه", "۴۵ روز"], correct: 2 },
+            { text: "مادران شیرده تا چند ماهگی می‌توانند روزانه یک ساعت مرخصی بدون کسر بگیرند؟", options: ["۱۲ ماهگی", "۱۸ ماهگی", "۲۴ ماهگی", "۳۰ ماهگی"], correct: 2 },
+            { text: "در مأموریت درون شهری، زمان مأموریت چگونه محاسبه می‌شود؟", options: ["جزء ساعات کار نیست", "جزء ساعات کار است و حق مأموریت دارد", "جزء ساعات کار است ولی حق مأموریت ندارد", "فقط حق مأموریت دارد"], correct: 2 },
+            { text: "حداقل مسافت برای مأموریت برون شهری چند کیلومتر است؟", options: ["۳۰ کیلومتر", "۵۰ کیلومتر", "۷۰ کیلومتر", "۱۰۰ کیلومتر"], correct: 1 },
+            { text: "کارگر در چه مواردی می‌تواند ۳ روز مرخصی بدون کسر از مرخصی استحقاقی بگیرد؟", options: ["سفر تفریحی", "ازدواج دائم", "بیماری ساده", "خرید مسکن"], correct: 1 },
+            { text: "نوبت کاری صبح و شب چند درصد فوق‌العاده دارد؟", options: ["۱۰٪", "۱۵٪", "۲۲/۵٪", "۳۵٪"], correct: 2 },
+            { text: "کار در روز جمعه مشمول دریافت چه فوق‌العاده‌ای است؟", options: ["شب کاری", "تعطیل کاری", "نوبت کاری", "مأموریت"], correct: 1 },
+            { text: "کارگری با ۶ ماه سابقه، چند روز مرخصی استحقاقی دارد؟", options: ["۲۶ روز", "۲۰ روز", "۱۳ روز", "۶ روز"], correct: 2 },
+            { text: "در مأموریت برون شهری با اقامت یک شب، چه حقی تعلق می‌گیرد؟", options: ["نوبت کاری", "تعطیل کاری", "حق مأموریت", "شب کاری"], correct: 2 },
+            { text: "کدام یک از موارد زیر جزء سوابق کار و بازنشستگی محسوب می‌شود؟", options: ["مرخصی بدون حقوق", "مرخصی استعلاجی با تأیید تأمین اجتماعی", "کسری کار", "غیبت بدون مجوز"], correct: 1 }
+        ];
+
+        // کلیدهای ذخیره‌سازی
+        const STORAGE_KEY = 'quiz_results';
+        const CURRENT_USER_KEY = 'current_quiz_user';
+        const QUIZ_ACTIVE_KEY = 'quiz_is_active';
+
+        let currentQuestions = [];
+        let userAnswers = [];
+        let currentUser = null;
+        let quizSubmitted = false;
+        let timerInterval = null;
+        let timeRemainingSeconds = QUIZ_CONFIG.timeLimitMinutes * 60;
+        let warningShown = false;
+
+        // ==================== توابع کمکی ====================
+        function selectRandomQuestions() {
+            let shuffled = [...QUESTION_BANK];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled.slice(0, QUIZ_CONFIG.questionsCount);
+        }
+
+        function getQuizStatus() {
+            const status = localStorage.getItem(QUIZ_ACTIVE_KEY);
+            if (status === null) return true; // پیش‌فرض فعال
+            return status === 'true';
+        }
+
+        function setQuizStatus(active) {
+            localStorage.setItem(QUIZ_ACTIVE_KEY, active.toString());
+        }
+
+        function saveResultToStorage(name, score, total, answers, questions) {
+            const results = getStoredResults();
+            const existingIndex = results.findIndex(r => r.name === name);
+            
+            const result = {
+                name: name,
+                date: new Date().toLocaleString('fa-IR'),
+                score: score,
+                total: total,
+                percentage: Math.round((score / total) * 100),
+                passed: score >= QUIZ_CONFIG.passingScore,
+                answers: answers,
+                questions: questions
+            };
+            
+            if (existingIndex !== -1) {
+                results[existingIndex] = result;
+            } else {
+                results.push(result);
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+        }
+
+        function getStoredResults() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function isUserAlreadyTaken(name) {
+            const results = getStoredResults();
+            return results.some(r => r.name === name);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function startTimer() {
+            if (timerInterval) stopTimer();
+            
+            timerInterval = setInterval(() => {
+                if (quizSubmitted) return;
+                
+                if (timeRemainingSeconds <= 0) {
+                    // زمان تمام شد - ثبت خودکار
+                    stopTimer();
+                    alert("⏰ زمان آزمون به پایان رسید! پاسخ‌ها به صورت خودکار ثبت می‌شوند.");
+                    submitQuiz(true);
+                } else {
+                    timeRemainingSeconds--;
+                    updateTimerDisplay();
+                    
+                    // هشدار یک دقیقه قبل
+                    if (!warningShown && timeRemainingSeconds <= QUIZ_CONFIG.warningTimeMinutes * 60) {
+                        warningShown = true;
+                        showWarningMessage();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemainingSeconds / 60);
+            const seconds = timeRemainingSeconds % 60;
+            const timerElement = document.getElementById('timerDisplay');
+            if (timerElement) {
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // تغییر رنگ در زمان کم
+                if (timeRemainingSeconds <= 60) {
+                    timerElement.style.color = '#f56565';
+                    timerElement.style.fontSize = '3rem';
+                }
+            }
+        }
+
+        function showWarningMessage() {
+            // نمایش هشدار
+            const warningDiv = document.createElement('div');
+            warningDiv.className = 'warning';
+            warningDiv.style.position = 'fixed';
+            warningDiv.style.top = '20px';
+            warningDiv.style.left = '50%';
+            warningDiv.style.transform = 'translateX(-50%)';
+            warningDiv.style.backgroundColor = '#fef5e7';
+            warningDiv.style.border = '2px solid #f39c12';
+            warningDiv.style.padding = '15px 25px';
+            warningDiv.style.borderRadius = '10px';
+            warningDiv.style.zIndex = '1000';
+            warningDiv.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+            warningDiv.innerHTML = '⚠️ <strong>هشدار!</strong> فقط یک دقیقه تا پایان آزمون زمان باقی است.';
+            document.body.appendChild(warningDiv);
+            
+            // صدای بوق (اختیاری - با استفاده از Web Audio)
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 800;
+                gainNode.gain.value = 0.3;
+                oscillator.start();
+                gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 1);
+                oscillator.stop(audioCtx.currentTime + 1);
+            } catch(e) { /* در صورت خطا، فقط پیام نمایش داده شود */ }
+            
+            setTimeout(() => {
+                warningDiv.remove();
+            }, 5000);
+        }
+
+        function submitQuiz(isAutoSubmit = false) {
+            if (quizSubmitted) return;
+            
+            stopTimer();
+            
+            let score = 0;
+            for (let i = 0; i < currentQuestions.length; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === currentQuestions[i].correct) {
+                    score++;
+                }
+            }
+            
+            saveResultToStorage(currentUser, score, currentQuestions.length, userAnswers, currentQuestions);
+            quizSubmitted = true;
+            
+            if (isAutoSubmit) {
+                alert(`⏰ زمان به پایان رسید.\nنمره شما: ${score} از ${currentQuestions.length}`);
+            }
+            
+            render();
+        }
+
+        // ==================== توابع رندر ====================
+        function render() {
+            const app = document.getElementById('app');
+            if (!app) return;
+            
+            const isActive = getQuizStatus();
+            
+            if (!currentUser) {
+                // صفحه ورود
+                app.innerHTML = `
+                    <div class="card">
+                        <div class="header">
+                            <h1>📋 آزمون حقوق و دستمزد</h1>
+                            <p>پودمان ۱ - کنترل ساعات کارکرد پرسنل</p>
+                            ${!isActive ? '<div class="warning" style="background:#fee; border-color:#f56565;"><strong>🚫 آزمون در حال حاضر غیرفعال است</strong><br>لطفاً با ارائه‌دهنده تماس بگیرید.</div>' : ''}
+                        </div>
+                        ${isActive ? `
+                            <div class="form-group">
+                                <label>👤 نام و نام خانوادگی</label>
+                                <input type="text" id="fullname" placeholder="مثال: علی محمدی" autocomplete="off">
+                            </div>
+                            <button class="btn-primary" id="startExamBtn">شروع آزمون</button>
+                        ` : ''}
+                    </div>
+                    <div id="adminPanel"></div>
+                    <footer>آزمون آنلاین | طراحی شده برای هنرجویان حسابداری</footer>
+                `;
+                if (isActive) {
+                    document.getElementById('startExamBtn')?.addEventListener('click', startExam);
+                }
+                renderAdminPanel();
+            } else if (quizSubmitted) {
+                renderResultPage();
+            } else if (!isActive) {
+                // آزمون غیرفعال شد - خروج
+                alert("آزمون توسط ارائه‌دهنده غیرفعال شده است.");
+                currentUser = null;
+                localStorage.removeItem(CURRENT_USER_KEY);
+                render();
+            } else {
+                renderExamPage();
+            }
+        }
+
+        function renderAdminPanel() {
+            const results = getStoredResults();
+            const isActive = getQuizStatus();
+            const panel = document.getElementById('adminPanel');
+            if (!panel) return;
+            
+            // تولید لینک فعلی
+            const currentLink = window.location.href;
+            
+            panel.innerHTML = `
+                <div class="card">
+                    <h3>⚙️ پنل مدیریت ارائه‌دهنده</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <div style="flex:1; min-width:200px;">
+                            <label>🔘 وضعیت آزمون:</label>
+                            <div style="margin-top:10px;">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="quizToggle" ${isActive ? 'checked' : ''}>
+                                    <span class="slider"></span>
+                                </label>
+                                <span id="statusText" class="status-badge ${isActive ? 'status-active' : 'status-inactive'}" style="margin-right:15px;">
+                                    ${isActive ? 'فعال ✅' : 'غیرفعال ❌'}
+                                </span>
+                            </div>
+                        </div>
+                        <div style="flex:2;">
+                            <label>🔗 لینک آزمون (ارسال برای دانش‌آموزان):</label>
+                            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                                <input type="text" id="quizLink" value="${currentLink}" readonly style="flex:1; padding:10px; border:2px solid #e2e8f0; border-radius:10px;">
+                                <button id="copyLinkBtn" class="btn-info" style="width:auto; padding:10px 20px;">📋 کپی</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="resetAllDataBtn" class="btn-danger" style="width:auto; margin-top:10px;">🗑️ حذف تمام نتایج</button>
+                    <hr style="margin: 20px 0;">
+                    <h3>📊 لیست شرکت‌کنندگان</h3>
+                    ${results.length === 0 ? '<p>هنوز کسی در آزمون شرکت نکرده است.</p>' : `
+                        <table class="results-table">
+                            <thead><tr><th>نام</th><th>تاریخ</th><th>نمره</th><th>درصد</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+                            <tbody>
+                                ${results.map((r, idx) => `
+                                    <tr>
+                                        <td>${r.name}</td>
+                                        <td>${r.date}</td>
+                                        <td>${r.score}/${r.total}</td>
+                                        <td>${r.percentage}%</td>
+                                        <td style="color:${r.passed ? 'green' : 'red'}">${r.passed ? '✅ قبول' : '❌ مردود'}</td>
+                                        <td><button class="view-answers-btn" data-index="${idx}">🔍 مشاهده پاسخ‌ها</button></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <button id="exportExcelBtn" class="btn-success" style="margin-top:15px; width:auto;">📥 خروجی JSON</button>
+                    `}
+                </div>
+            `;
+            
+            // رویدادهای پنل مدیریت
+            const toggle = document.getElementById('quizToggle');
+            const statusText = document.getElementById('statusText');
+            if (toggle) {
+                toggle.addEventListener('change', (e) => {
+                    const newStatus = e.target.checked;
+                    setQuizStatus(newStatus);
+                    statusText.textContent = newStatus ? 'فعال ✅' : 'غیرفعال ❌';
+                    statusText.className = `status-badge ${newStatus ? 'status-active' : 'status-inactive'}`;
+                    
+                    // اگر آزمون غیرفعال شد و کاربری در حال آزمون بود
+                    if (!newStatus && currentUser && !quizSubmitted) {
+                        alert("آزمون توسط ارائه‌دهنده غیرفعال شد. شما از آزمون خارج می‌شوید.");
+                        currentUser = null;
+                        localStorage.removeItem(CURRENT_USER_KEY);
+                        render();
+                    }
+                });
+            }
+            
+            document.getElementById('copyLinkBtn')?.addEventListener('click', () => {
+                const linkInput = document.getElementById('quizLink');
+                if (linkInput) {
+                    linkInput.select();
+                    document.execCommand('copy');
+                    alert('✅ لینک کپی شد!');
+                }
+            });
+            
+            document.getElementById('resetAllDataBtn')?.addEventListener('click', () => {
+                if (confirm('⚠️ هشدار! تمام نتایج و اطلاعات ذخیره شده حذف خواهد شد. ادامه می‌دهید؟')) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.removeItem(CURRENT_USER_KEY);
+                    render();
+                    alert('✅ تمام اطلاعات حذف شد.');
+                }
+            });
+            
+            document.getElementById('exportExcelBtn')?.addEventListener('click', exportToJSON);
+            
+            // مشاهده پاسخ‌ها
+            results.forEach((r, idx) => {
+                const btn = document.querySelector(`.view-answers-btn[data-index="${idx}"]`);
+                if (btn) {
+                    btn.addEventListener('click', () => showUserAnswers(r));
+                }
+            });
+        }
+
+        function showUserAnswers(result) {
+            if (!result.answers || !result.questions) {
+                alert('پاسخ‌های این کاربر ذخیره نشده است.');
+                return;
+            }
+            
+            let modalHtml = `
+                <div style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; display:flex; justify-content:center; align-items:center;">
+                    <div style="background:white; max-width:700px; width:90%; max-height:80%; overflow:auto; border-radius:20px; padding:20px;">
+                        <h3>📝 پاسخ‌های ${result.name}</h3>
+                        <p>نمره: ${result.score}/${result.total} | تاریخ: ${result.date}</p>
+                        <hr>
+                        ${result.questions.map((q, idx) => {
+                            const userAnswer = result.answers[idx];
+                            const isCorrect = userAnswer === q.correct;
+                            const answerText = userAnswer !== null ? q.options[userAnswer] : 'پاسخ داده نشده';
+                            const correctText = q.options[q.correct];
+                            return `
+                                <div style="margin:15px 0; padding:10px; border:1px solid #ddd; border-radius:10px; background:${isCorrect ? '#e6fffa' : '#fff5f5'}">
+                                    <p><strong>${idx+1}. ${q.text}</strong></p>
+                                    <p>📌 پاسخ شما: ${answerText}</p>
+                                    <p>✅ پاسخ صحیح: ${correctText}</p>
+                                    <p style="color:${isCorrect ? 'green' : 'red'}">${isCorrect ? '✓ صحیح' : '✗ نادرست'}</p>
+                                </div>
+                            `;
+                        }).join('')}
+                        <button onclick="this.parentElement.parentElement.remove()" style="padding:10px 20px; background:#667eea; color:white; border:none; border-radius:10px; cursor:pointer;">بستن</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        }
+
+        function exportToJSON() {
+            const results = getStoredResults();
+            const dataStr = JSON.stringify(results, null, 2);
+            const blob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `quiz_results_${new Date().toISOString().slice(0,19)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            alert('فایل JSON دانلود شد.');
+        }
+
+        function startExam() {
+            const nameInput = document.getElementById('fullname');
+            const name = nameInput?.value.trim();
+            
+            if (!name) {
+                alert('لطفاً نام و نام خانوادگی خود را وارد کنید');
+                return;
+            }
+            
+            if (!getQuizStatus()) {
+                alert('آزمون در حال حاضر غیرفعال است.');
+                return;
+            }
+            
+            if (isUserAlreadyTaken(name)) {
+                alert(`⚠️ کاربر "${name}" قبلاً در این آزمون شرکت کرده است.`);
+                return;
+            }
+            
+            currentUser = name;
+            currentQuestions = selectRandomQuestions();
+            userAnswers = new Array(currentQuestions.length).fill(null);
+            quizSubmitted = false;
+            warningShown = false;
+            timeRemainingSeconds = QUIZ_CONFIG.timeLimitMinutes * 60;
+            
+            localStorage.setItem(CURRENT_USER_KEY, name);
+            startTimer();
+            render();
+        }
+
+        function saveAnswer(questionIndex, optionIndex) {
+            if (quizSubmitted) return;
+            userAnswers[questionIndex] = optionIndex;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const fill = document.querySelector('.progress-fill');
+            if (fill) {
+                fill.style.width = `${(answered / currentQuestions.length) * 100}%`;
+            }
+        }
+
+        function renderExamPage() {
+            const app = document.getElementById('app');
+            if (!app) return;
+            
+            let questionsHtml = '';
+            currentQuestions.forEach((q, idx) => {
+                questionsHtml += `
+                    <div class="question-card">
+                        <div class="question-text">${idx + 1}. ${q.text}</div>
+                        <div class="options">
+                            ${q.options.map((opt, optIdx) => `
+                                <div class="option ${userAnswers[idx] === optIdx ? 'selected' : ''}">
+                                    <input type="radio" name="q${idx}" id="opt_${idx}_${optIdx}" value="${optIdx}" ${userAnswers[idx] === optIdx ? 'checked' : ''}>
+                                    <label for="opt_${idx}_${optIdx}">${String.fromCharCode(65+optIdx)} - ${opt}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            const minutes = Math.floor(timeRemainingSeconds / 60);
+            const seconds = timeRemainingSeconds % 60;
+            
+            app.innerHTML = `
+                <div class="card">
+                    <div class="header">
+                        <h1>📋 آزمون حقوق و دستمزد</h1>
+                        <p>${currentUser} | تعداد سوالات: ${currentQuestions.length}</p>
+                    </div>
+                    <div class="timer-box">
+                        <h2>⏱️ زمان باقیمانده: <span id="timerDisplay">${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}</span></h2>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                    <div id="questions-container">${questionsHtml}</div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button class="btn-primary" id="submitExamBtn" style="flex:1;">✅ ثبت نهایی آزمون</button>
+                        <button class="btn-danger" id="logoutBtn" style="flex:0.5;">🚪 خروج</button>
+                    </div>
+                    <p style="font-size:0.8rem; color:gray; margin-top:15px;">⏰ زمان مجاز: ${QUIZ_CONFIG.timeLimitMinutes} دقیقه | پس از اتمام زمان، پاسخ‌ها خودکار ثبت می‌شوند.</p>
+                </div>
+                <footer>حتماً به همه سوالات پاسخ دهید. پس از ثبت امکان ویرایش وجود ندارد.</footer>
+            `;
+            
+            // راه‌اندازی رویدادها
+            for (let i = 0; i < currentQuestions.length; i++) {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                radios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        const optionDiv = e.target.closest('.option');
+                        if (optionDiv) {
+                            const siblings = optionDiv.parentElement.querySelectorAll('.option');
+                            siblings.forEach(sib => sib.classList.remove('selected'));
+                            optionDiv.classList.add('selected');
+                        }
+                        saveAnswer(i, parseInt(e.target.value));
+                    });
+                });
+            }
+            
+            document.getElementById('submitExamBtn')?.addEventListener('click', () => {
+                if (confirm('آیا از ثبت نهایی پاسخ‌ها مطمئن هستید؟')) {
+                    submitQuiz();
+                }
+            });
+            
+            document.getElementById('logoutBtn')?.addEventListener('click', () => {
+                if (confirm('از آزمون خارج می‌شوید؟ پاسخ‌هایتان ذخیره نخواهد شد.')) {
+                    stopTimer();
+                    currentUser = null;
+                    quizSubmitted = false;
+                    localStorage.removeItem(CURRENT_USER_KEY);
+                    render();
+                }
+            });
+            
+            updateTimerDisplay();
+            updateProgress();
+        }
+
+        function renderResultPage() {
+            stopTimer();
+            const results = getStoredResults();
+            const userResult = results.find(r => r.name === currentUser);
+            
+            if (!userResult) {
+                currentUser = null;
+                render();
+                return;
+            }
+            
+            const app = document.getElementById('app');
+            if (!app) return;
+            
+            app.innerHTML = `
+                <div class="card">
+                    <div class="header">
+                        <h1>📊 نتیجه آزمون</h1>
+                    </div>
+                    <div style="text-align:center; padding:20px;">
+                        <div style="width:150px; height:150px; background:${userResult.passed ? '#48bb78' : '#f56565'}; border-radius:50%; margin:20px auto; display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:bold;">
+                            ${userResult.score}/${userResult.total}
+                        </div>
+                        <h2>${userResult.name} عزیز</h2>
+                        <p>نمره شما: ${userResult.score} از ${userResult.total}</p>
+                        <p>درصد: ${userResult.percentage}%</p>
+                        <p style="font-size:1.2rem; margin:15px 0;">${userResult.passed ? '✅ تبریک! شما قبول شدید' : '❌ متأسفانه قبول نشدید'}</p>
+                        <button class="btn-primary" id="backToAdminBtn">بازگشت به صفحه اصلی</button>
+                    </div>
+                </div>
+                <div id="adminPanel"></div>
+                <footer>نتیجه شما در سیستم ذخیره شد.</footer>
+            `;
+            
+            document.getElementById('backToAdminBtn')?.addEventListener('click', () => {
+                currentUser = null;
+                quizSubmitted = false;
+                render();
+            });
+            
+            renderAdminPanel();
+        }
+
+        function init() {
+            const savedUser = localStorage.getItem(CURRENT_USER_KEY);
+            if (savedUser && getQuizStatus()) {
+                const results = getStoredResults();
+                if (!results.some(r => r.name === savedUser)) {
+                    currentUser = savedUser;
+                    currentQuestions = selectRandomQuestions();
+                    userAnswers = new Array(currentQuestions.length).fill(null);
+                    quizSubmitted = false;
+                    warningShown = false;
+                    timeRemainingSeconds = QUIZ_CONFIG.timeLimitMinutes * 60;
+                    startTimer();
+                } else {
+                    currentUser = savedUser;
+                    quizSubmitted = true;
+                }
+            }
+            render();
+        }
+        
+        init();
+    </script>
+</body>
+</html>
